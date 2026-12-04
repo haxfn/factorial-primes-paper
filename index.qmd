@@ -1,0 +1,14 @@
+---
+title: "The Prime Factorisation of $n!$ and a Logarithmic Identity over the Primes"
+author: "Vishal P"
+date: 2026-12-04
+description: "Legendre's formula by counting, the identity log n! = Σ log p ⌊n/pᵏ⌋, and whether it can be turned around to say something about the primes."
+---
+
+<!--
+  Page for the personal site, where this repository is the submodule
+  papers/factorial-primes. The site's typst-html shortcode renders the page
+  from paper.typ; paper.pdf is the committed PDF build of the same file.
+-->
+
+{{< typst-html paper.typ pdf=paper.pdf >}}
