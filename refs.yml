@@ -1,0 +1,32 @@
+zagier:
+  type: article
+  author: "Don Zagier"
+  title: "The First 50 Million Prime Numbers"
+  date: 1977
+  parent:
+    type: periodical
+    title: "The Mathematical Intelligencer"
+    volume: 1
+    issue: 1
+    pages: "7–8"
+
+legendre1808:
+  type: book
+  author: "Adrien-Marie Legendre"
+  title: "Essai sur la théorie des nombres"
+  date: 1808
+
+hardywright:
+  type: book
+  author:
+    - "G. H. Hardy"
+    - "E. M. Wright"
+  title: "An Introduction to the Theory of Numbers"
+  edition: 6
+  date: 2008
+
+apostol:
+  type: book
+  author: "Tom M. Apostol"
+  title: "Introduction to Analytic Number Theory"
+  date: 1976
