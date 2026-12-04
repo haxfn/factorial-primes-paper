@@ -34,56 +34,90 @@
 // ---------------------------------------------------------------------
 //  Theorem-like environments (one shared counter)
 // ---------------------------------------------------------------------
-#show figure.where(kind: "thm"): it => block(width: 100%, above: 1.1em, below: 1.1em, breakable: true)[
-  #set align(left)
-  *#it.supplement #context it.counter.display(it.numbering).*#if it.caption != none [ (#it.caption.body).] #it.body
-]
+#show figure.where(kind: "thm"): it => context {
+  let head = [*#it.supplement #it.counter.display(it.numbering).*#if it.caption != none [ (#it.caption.body).]]
+  if target() == "html" {
+    html.elem("div", attrs: (class: "thm " + lower(it.supplement.text)))[#head #it.body]
+  } else {
+    block(width: 100%, above: 1.1em, below: 1.1em, breakable: true)[
+      #set align(left)
+      #head #it.body
+    ]
+  }
+}
 #let thm-env(supplement, italic: true) = (title: none, body) => figure(
   kind: "thm",
   supplement: supplement,
   numbering: "1",
   outlined: false,
   caption: title,
-  if italic { emph(body) } else { body },
+  // In HTML the italics come from CSS, since <em> must not wrap block elements.
+  if italic { context if target() == "html" { body } else { emph(body) } } else { body },
 )
 #let theorem = thm-env([Theorem])
 #let corollary = thm-env([Corollary])
 #let remark = thm-env([Remark], italic: false)
-#let proof(body) = block(width: 100%, above: 0.8em, below: 1.1em)[_Proof._ #body #h(1fr) $square$]
+#let proof(body) = context {
+  if target() == "html" {
+    html.elem("div", attrs: (class: "proof"))[_Proof._ #body #html.elem("span", attrs: (class: "qed"))[□]]
+  } else {
+    block(width: 100%, above: 0.8em, below: 1.1em)[_Proof._ #body #h(1fr) $square$]
+  }
+}
 
 // ---------------------------------------------------------------------
-//  Title block
+//  HTML export (website, via `typst compile --features html`).
+//  These rules only apply when target() == "html"; the PDF is unaffected.
 // ---------------------------------------------------------------------
-#align(center)[
-  #v(0.5em)
-  #text(size: 17pt, weight: "bold")[#title-text]
+#show math.equation.where(block: true): it => context {
+  if target() == "html" and it.numbering != none {
+    html.elem("div", attrs: (class: "equation"), {
+      it
+      html.elem("span", attrs: (class: "eq-number"), counter(math.equation).display(it.numbering))
+    })
+  } else { it }
+}
 
-  #v(1.1em)
-  #text(size: 12pt)[#author-name]
+// ---------------------------------------------------------------------
+//  Title block and abstract
+//  (In HTML the page title, author and date come from the Quarto page.)
+// ---------------------------------------------------------------------
+#let abstract = [
+  *Abstract.* We give a short, self-contained derivation of the prime factorisation of $n!$ by counting multiples of prime powers, and use it to write $log n!$ as a double sum over the primes $p_i$ and exponents $k$, namely $log n! = sum_i sum_k log p_i floor(n slash p_i^k)$. The exponent formula is due to Legendre and the logarithmic identity is classical; the aim of this note is an elementary exposition, an exact description of what a finite numerical check of the identity does and does not show, and a discussion of the question that motivated it: whether a relation between factorials and the prime sequence can be turned around to say something about the primes themselves.
 
-  #v(0.3em)
-  #text(size: 10pt)[#link("mailto:" + author-email)[#author-email]]
-
-  #v(0.3em)
-  #text(size: 10pt)[December 2026]
+  #v(0.4em)
+  *Keywords:* factorial, Legendre's formula, prime factorisation, Chebyshev function. \
+  *MSC 2020:* 11A41 (primary); 11A51, 11B65, 11N05.
 ]
 
-#v(1.2em)
+#context if target() == "html" {
+  html.elem("div", attrs: (class: "abstract"), abstract)
+} else [
+  #align(center)[
+    #v(0.5em)
+    #text(size: 17pt, weight: "bold")[#title-text]
 
-#align(center)[
-  #block(width: 88%)[
-    #set align(left)
-    #text(size: 10pt)[
-      *Abstract.* We give a short, self-contained derivation of the prime factorisation of $n!$ by counting multiples of prime powers, and use it to write $log n!$ as a double sum over the primes $p_i$ and exponents $k$, namely $log n! = sum_i sum_k log p_i floor(n slash p_i^k)$. The exponent formula is due to Legendre and the logarithmic identity is classical; the aim of this note is an elementary exposition, an exact description of what a finite numerical check of the identity does and does not show, and a discussion of the question that motivated it: whether a relation between factorials and the prime sequence can be turned around to say something about the primes themselves.
+    #v(1.1em)
+    #text(size: 12pt)[#author-name]
 
-      #v(0.4em)
-      *Keywords:* factorial, Legendre's formula, prime factorisation, Chebyshev function. \
-      *MSC 2020:* 11A41 (primary); 11A51, 11B65, 11N05.
+    #v(0.3em)
+    #text(size: 10pt)[#link("mailto:" + author-email)[#author-email]]
+
+    #v(0.3em)
+    #text(size: 10pt)[December 2026]
+  ]
+
+  #v(1.2em)
+
+  #align(center)[
+    #block(width: 88%)[
+      #set align(left)
+      #text(size: 10pt, abstract)
     ]
   ]
-]
 
-#v(0.8em)
+  #v(0.8em)
+]
 
 // =====================================================================
 = Introduction <sec-intro>
