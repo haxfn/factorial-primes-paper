@@ -1,19 +1,18 @@
-zagier:
-  type: article
-  author: "Don Zagier"
-  title: "The First 50 Million Prime Numbers"
-  date: 1977
-  parent:
-    type: periodical
-    title: "The Mathematical Intelligencer"
-    volume: 1
-    issue: 1
-    pages: "7–8"
+simmons:
+  type: book
+  author: "George F. Simmons"
+  title: "Calculus Gems: Brief Lives and Memorable Mathematics"
+  publisher: "McGraw-Hill"
+  location: "New York"
+  date: 1992
 
 legendre1808:
   type: book
   author: "Adrien-Marie Legendre"
   title: "Essai sur la théorie des nombres"
+  edition: 2
+  publisher: "Courcier"
+  location: "Paris"
   date: 1808
 
 hardywright:
@@ -23,10 +22,14 @@ hardywright:
     - "E. M. Wright"
   title: "An Introduction to the Theory of Numbers"
   edition: 6
+  publisher: "Oxford University Press"
+  location: "Oxford"
   date: 2008
 
 apostol:
   type: book
   author: "Tom M. Apostol"
   title: "Introduction to Analytic Number Theory"
+  publisher: "Springer"
+  location: "New York"
   date: 1976
