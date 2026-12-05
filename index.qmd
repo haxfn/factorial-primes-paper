@@ -11,4 +11,4 @@ description: "Legendre's formula by counting, the identity log n! = Σ log p ⌊
   from paper.typ; paper.pdf is the committed PDF build of the same file.
 -->
 
-{{< typst-html paper.typ pdf=paper.pdf >}}
+{{< typst-html paper.typ pdf=paper.pdf code="https://github.com/haxfn/factorial-primes-paper" >}}
